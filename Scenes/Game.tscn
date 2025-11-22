@@ -1,0 +1,104 @@
+[gd_scene load_steps=17 format=3 uid="uid://b7aj05n6in8sk"]
+
+[ext_resource type="Script" uid="uid://dombqgj28ftv0" path="res://Scripts/Character.gd" id="1_3cx6b"]
+[ext_resource type="Texture2D" uid="uid://cux258rm4fqhx" path="res://Assets/Foxy/Sprites/jump/player-jump-2.png" id="2_wxwew"]
+[ext_resource type="Texture2D" uid="uid://2ft64yypqabx" path="res://Assets/Foxy/Sprites/idle/player-idle-1.png" id="3_acvyw"]
+[ext_resource type="Texture2D" uid="uid://dmyoa0nv4bj4n" path="res://Assets/Foxy/Sprites/idle/player-idle-2.png" id="4_alh3a"]
+[ext_resource type="Texture2D" uid="uid://d1dh14vrgjfn0" path="res://Assets/Foxy/Sprites/idle/player-idle-3.png" id="5_4q8tf"]
+[ext_resource type="Texture2D" uid="uid://baw2jf75s8ur4" path="res://Assets/Foxy/Sprites/idle/player-idle-4.png" id="6_x3xnh"]
+[ext_resource type="Texture2D" uid="uid://bv35wdxoxo5ac" path="res://Assets/Foxy/Sprites/jump/player-jump-1.png" id="7_8r6kd"]
+[ext_resource type="Texture2D" uid="uid://cpvi56eqt46df" path="res://Assets/Foxy/Sprites/run/player-run-1.png" id="8_tfod6"]
+[ext_resource type="Texture2D" uid="uid://cl3l5eig5u8r8" path="res://Assets/Foxy/Sprites/run/player-run-2.png" id="9_rajel"]
+[ext_resource type="Texture2D" uid="uid://cxafncvowk8u" path="res://Assets/Foxy/Sprites/run/player-run-3.png" id="10_vvhu1"]
+[ext_resource type="Texture2D" uid="uid://dbanxrpf081ah" path="res://Assets/Foxy/Sprites/run/player-run-4.png" id="11_lbihj"]
+[ext_resource type="Texture2D" uid="uid://xdrtsxqvfn6l" path="res://Assets/Foxy/Sprites/run/player-run-5.png" id="12_raj38"]
+[ext_resource type="Texture2D" uid="uid://cjfw62anim47y" path="res://Assets/Foxy/Sprites/run/player-run-6.png" id="13_8e0uq"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i0vto"]
+radius = 36.0
+height = 80.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3jf1l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_wxwew")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_acvyw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_alh3a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_4q8tf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_x3xnh")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_8r6kd")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_tfod6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_rajel")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_vvhu1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_lbihj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_raj38")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_8e0uq")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_356ba"]
+size = Vector2(1152, 84)
+
+[node name="Game" type="Node2D"]
+
+[node name="Character" type="CharacterBody2D" parent="."]
+position = Vector2(15, 15)
+script = ExtResource("1_3cx6b")
+
+[node name="Hitbox" type="CollisionShape2D" parent="Character"]
+shape = SubResource("CapsuleShape2D_i0vto")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Character"]
+position = Vector2(0, -2)
+scale = Vector2(3.09848, 3.10938)
+sprite_frames = SubResource("SpriteFrames_3jf1l")
+animation = &"fall"
+frame_progress = 0.42481
+
+[node name="Platform" type="StaticBody2D" parent="."]
+position = Vector2(9, 521)
+
+[node name="PlatformHitbox" type="CollisionShape2D" parent="Platform"]
+position = Vector2(566, 80)
+shape = SubResource("RectangleShape2D_356ba")
